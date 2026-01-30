@@ -46,16 +46,25 @@ export default async function handler(
     case 'checkout.session.completed':
       const session = event.data.object as Stripe.Checkout.Session;
 
-      // TODO: Sauvegarder en base de données
-      // - User ID (via metadata ou customer_email)
-      // - Tier acheté (metadata.tier)
-      // - Date d'achat
+      // Mettre à jour les metadata Clerk
+      const tier = session.metadata?.tier;
+      const email = session.customer_email;
 
-      console.log('Paiement réussi:', {
-        email: session.customer_email,
-        tier: session.metadata?.tier,
-        amount: session.amount_total,
-      });
+      if (tier && email) {
+        try {
+          // TODO: Appeler Clerk API pour mettre à jour les metadata
+          // const clerkUserId = await findUserByEmail(email);
+          // await updateUserMetadata(clerkUserId, { tier });
+
+          console.log('✅ Paiement réussi:', {
+            email,
+            tier,
+            amount: session.amount_total,
+          });
+        } catch (error) {
+          console.error('Erreur mise à jour Clerk:', error);
+        }
+      }
 
       break;
 
