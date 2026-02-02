@@ -9,7 +9,7 @@ export const PRICING = {
   PREMIUM: {
     name: 'Premium',
     price: 29,
-    priceId: 'price_premium', // À remplacer par le vrai ID Stripe
+    priceId: 'price_1SwSYyBcf12cvbTwfIaKLQq9',
     features: [
       'ICP Complet avec triggers',
       'Messages LinkedIn & Email personnalisés',
@@ -21,7 +21,7 @@ export const PRICING = {
   POWER: {
     name: 'Power',
     price: 79,
-    priceId: 'price_power', // À remplacer par le vrai ID Stripe
+    priceId: 'price_1SwSZ0Bcf12cvbTwe2wxt3u9',
     features: [
       'Tout Premium +',
       'Signaux prédictifs',
